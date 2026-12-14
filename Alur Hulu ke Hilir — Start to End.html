@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta name="viewport" content="width=device-width, initial-scale=1"><style id="t3-theme">:root{color-scheme:dark;--background:#141414;--foreground:#f2f2f2;--muted:#333333;--muted-foreground:#b0b0b0;--card:#232323;--card-foreground:#f2f2f2;--popover:#232323;--popover-foreground:#f2f2f2;--secondary:#333333;--secondary-foreground:#f2f2f2;--border:#454545;--input:#454545;--ring:#8f37ff;--primary:#8f37ff;--primary-foreground:#ffffff;--accent:#8f37ff;--accent-foreground:#ffffff;--accent-surface:#333333;--accent-surface-foreground:#f2f2f2;--destructive:#fb414a;--destructive-foreground:#ff6467;--destructive-surface:#301214;--warning:#fe9a00;--warning-foreground:#ff8a4c;--warning-surface:#3b2c25;--success:#10b981;--success-foreground:#34d399;--info:#3b82f6;--info-foreground:#60a5fa;--code-background:#232323;--code-foreground:#f2f2f2;--chart-1:#8f37ff;--chart-2:#2dd4bf;--chart-3:#fbbf24;--chart-4:#c084fc;--chart-5:#fb7185;--chart-6:#a3e635;--radius:0.625rem;--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;--font-mono:"SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;}@media (prefers-color-scheme: light){:root{color-scheme:light;--background:#ffffff;--foreground:#242424;--muted:#f5f5f5;--muted-foreground:#626262;--card:#fafafa;--card-foreground:#242424;--popover:#fafafa;--popover-foreground:#242424;--secondary:#f5f5f5;--secondary-foreground:#242424;--border:#dedede;--input:#dedede;--ring:#6a20d0;--primary:#6a20d0;--primary-foreground:#ffffff;--accent:#6a20d0;--accent-foreground:#ffffff;--accent-surface:#f5f5f5;--accent-surface-foreground:#242424;--destructive:#fb2c36;--destructive-foreground:#c10007;--destructive-surface:#fcebec;--warning:#fe9a00;--warning-foreground:#bb4d00;--warning-surface:#fcf4e8;--success:#10b981;--success-foreground:#047857;--info:#3b82f6;--info-foreground:#1d4ed8;--code-background:#fafafa;--code-foreground:#242424;--chart-1:#6a20d0;--chart-2:#0d9488;--chart-3:#d97706;--chart-4:#9333ea;--chart-5:#e11d48;--chart-6:#65a30d;--radius:0.625rem;--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;--font-mono:"SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;}}html{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;scrollbar-width:none}html::-webkit-scrollbar{display:none}body{margin:0}code,kbd,pre,samp{font-family:var(--font-mono)}</style><script>(function(){var s=document.getElementById("t3-theme"),n=0;if(!s)return;var b="html{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;scrollbar-width:none}html::-webkit-scrollbar{display:none}body{margin:0}code,kbd,pre,samp{font-family:var(--font-mono)}";function a(t){if(!t||typeof t!=="object"||!t.variables||typeof t.variables!=="object")return;var c=":root{color-scheme:"+(t.appearance==="light"?"light":"dark")+";";for(var k in t.variables){if(/^--[a-z0-9-]+$/.test(k))c+=k+":"+String(t.variables[k]).replace(/[;{}<>]/g,"")+";";}s.textContent=c+"}"+b;}try{var m=/[#&]t3-theme=([^&]*)/.exec(location.hash);if(m){a(JSON.parse(decodeURIComponent(m[1])));history.replaceState(history.state,"",location.pathname+location.search);}}catch(e){}window.addEventListener("message",function(e){var d=e.data,p=d&&d.params;if(d&&d.jsonrpc==="2.0"&&d.method==="ui/notifications/host-context-changed"&&p&&p.styles)a({appearance:p.theme,variables:p.styles.variables});});document.addEventListener("click",function(e){var l=e.isTrusted?e.composedPath().find(function(t){return t&&t.matches&&t.matches("a[href]");}):null,u;if(!l)return;try{u=new URL(l.getAttribute("href"),document.baseURI);}catch(x){return;}if(!/^https?:$/.test(u.protocol)||u.href.split("#")[0]===location.href.split("#")[0])return;if(window.parent!==window){e.preventDefault();window.parent.postMessage({jsonrpc:"2.0",id:"t3-link-"+(++n),method:"ui/open-link",params:{url:u.href}},"*");}else{l.setAttribute("target","_blank");l.setAttribute("rel","noopener");}},true);if(window.parent!==window){var h,o,z=function(){var r=document.documentElement,v=Math.ceil(r.scrollHeight>r.clientHeight?r.scrollHeight:r.getBoundingClientRect().height);if(v===h)return;h=v;window.parent.postMessage({jsonrpc:"2.0",method:"ui/notifications/size-changed",params:{height:v}},"*");};if(window.ResizeObserver){o=new ResizeObserver(z);o.observe(document.documentElement);}document.addEventListener("DOMContentLoaded",function(){if(o&&document.body)o.observe(document.body);z();});window.addEventListener("load",z);}})();</script>
+<meta charset="UTF-8">
+<title>Alur Hulu ke Hilir — Start to End</title>
+<style>
+  body { margin: 0; padding: 24px; font-family: var(--font-sans, sans-serif); color: var(--foreground); }
+  h2 { margin: 0 0 4px; font-size: 18px; }
+  p.caption { margin: 0 0 14px; font-size: 12px; color: var(--muted-foreground); }
+
+  .vwrap { width: 710px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+
+  .vhead { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--border); }
+  .vh { text-align: center; padding: 8px 4px; font-weight: 700; font-size: 12px; border-right: 1px solid var(--border); background: var(--secondary); }
+  .vh:last-child { border-right: none; }
+  .vh small { display: block; font-weight: 400; font-size: 9px; color: var(--muted-foreground); }
+  .vh.super { box-shadow: inset 0 -3px 0 var(--accent); }
+  .vh.lead  { box-shadow: inset 0 -3px 0 var(--info, var(--accent)); }
+  .vh.buyer { color: var(--muted-foreground); }
+
+  .vbody { position: relative; height: 1560px; }
+  .vcols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+  .vcols div { border-right: 1px dashed var(--border); }
+  .vcols div:last-child { border-right: none; }
+  .vcols .bcol { background: var(--secondary); opacity: .35; }
+
+  .step {
+    position: absolute; width: 118px; padding: 8px 6px;
+    border-radius: var(--radius); background: var(--card);
+    border: 1px solid var(--border); font-size: 11px; text-align: center;
+    line-height: 1.35; box-shadow: 0 1px 2px rgba(0,0,0,.08);
+    transform: translate(-50%, -50%); z-index: 2;
+  }
+  .step.start, .step.end {
+    border-radius: 999px; background: var(--accent-surface);
+    border-color: var(--accent); padding: 10px 6px; font-weight: 700;
+  }
+  .step.wide { width: 140px; }
+  .step .n {
+    position: absolute; top: -9px; left: -9px;
+    width: 18px; height: 18px; border-radius: 999px;
+    background: var(--accent); color: var(--primary-foreground, #fff);
+    font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tag {
+    display: inline-block; margin-top: 3px; padding: 1px 7px; border-radius: 999px;
+    font-size: 9px; font-weight: 700; background: var(--info, var(--accent));
+    color: var(--background); letter-spacing: .4px;
+  }
+
+  .outer { position: relative; width: 710px; }
+  .hulu, .hilir {
+    position: absolute; left: -17px; z-index: 3;
+    font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+    color: var(--muted-foreground); writing-mode: vertical-rl;
+  }
+  .hulu { top: 60px; }
+  .hilir { bottom: 60px; }
+
+  svg.arrows { position: absolute; inset: 0; z-index: 1; pointer-events: none; color: var(--muted-foreground); }
+  svg.arrows > line, svg.arrows > path { stroke: currentColor; stroke-width: 1.5; fill: none; }
+</style>
+</head>
+<body>
+  <h2>Alur Hulu ke Hilir — Start to End</h2>
+  <p class="caption">Satu alur utuh: setup role (hulu) &rarr; setingan &amp; konten &rarr; buyer dibuat &amp; login &rarr; pilih WH negara &amp; kategori &rarr; transaksi jastip/WH tuntas (hilir).</p>
+
+  <div class="outer">
+  <div class="vwrap">
+    <div class="vhead">
+      <div class="vh super">Super Admin</div>
+      <div class="vh lead">Lead Admin</div>
+      <div class="vh">Admin</div>
+      <div class="vh buyer">Buyer<small>role paling bawah</small></div>
+      <div class="vh">Umum<small>pengunjung publik</small></div>
+    </div>
+
+    <div class="vbody">
+      <div class="vcols">
+        <div></div><div></div><div></div><div class="bcol"></div><div></div>
+      </div>
+
+      <!-- HULU -->
+      <div class="step start"    style="left: 71px; top:  30px;">Mulai</div>
+      <div class="step"          style="left: 71px; top: 100px;"><span class="n">1</span>Create Lead Admin &amp; Admin + assign modul</div>
+      <div class="step wide"     style="left: 213px; top: 170px;"><span class="n">2</span>Set kalkulator: negara CN/JP/KR, kategori, rate — terkunci</div>
+      <div class="step"          style="left: 355px; top: 240px;"><span class="n">3</span>Create katalog di modulnya &rarr; jadi pemilik</div>
+      <div class="step"          style="left: 213px; top: 310px;"><span class="n">4</span>Create / approval buyer (minimal Lead Admin)</div>
+      <!-- TENGAH -->
+      <div class="step wide"     style="left: 497px; top: 380px;"><span class="n">5</span>Buyer aktif — display name: kode unik 4 digit</div>
+      <div class="step wide"     style="left: 497px; top: 460px;"><span class="n">6</span>Login — lama: reset password; baru: register + approval Lead Admin</div>
+      <div class="step wide"     style="left: 497px; top: 540px;"><span class="n">7</span>Pilih WH negara (CN/JP/KR) &amp; kategori &rarr; hitung (terkunci)</div>
+      <div class="step"          style="left: 497px; top: 605px;"><span class="n">8</span>Chat umum &amp; chat admin</div>
+      <!-- Forum: paralel -->
+      <div class="step"          style="left: 497px; top: 670px;"><span class="n">9</span>Chat umum — chat biasa</div>
+      <div class="step"          style="left: 355px; top: 670px;"><span class="n">9</span>Baca &amp; balas<span class="tag">OFFICIAL</span></div>
+      <div class="step"          style="left: 639px; top: 670px;"><span class="n">9</span>Ikut chat umum</div>
+      <!-- HILIR — Transaksi -->
+      <div class="step wide"     style="left: 497px; top:  735px;"><span class="n">10</span>Pilih kategori &rarr; input link produk</div>
+      <div class="step" style="left: 355px; top:  815px; width: 150px;"><span class="n">11</span>(Admin WH) Laporan: input harga (+ resi)</div>
+      <div class="step" style="left: 497px; top:  895px; width: 140px;"><span class="n">12</span>Invoice — bayar maks <b>24 jam</b> ⏰ telat = <b>denda</b></div>
+      <div class="step"          style="left: 213px; top:  965px;"><span class="n">13</span>Verifikasi pembayaran ✓</div>
+      <div class="step" style="left: 355px; top: 1045px; width: 150px;"><span class="n">14</span>(Admin WH) Input resi &rarr; <b>waiting</b>/packing &rarr; kirim ke Indo</div>
+      <div class="step" style="left: 355px; top: 1180px; width: 150px;"><span class="n">15</span>(Admin INA) Input tax &rarr; tagihan maks <b>3 hari</b> (denda 2rb/hari, semua jenis)</div>
+      <div class="step" style="left: 497px; top: 1270px; width: 140px;"><span class="n">16</span>Pilih: langsung <b>CO (checkout)</b> / nimbun — boleh gabung WH lain</div>
+      <div class="step" style="left: 355px; top: 1360px; width: 150px;"><span class="n">17</span>(Admin INA) Fee packing + kurir / penyesuaian CO Shopee &rarr; <b>resi lokal</b></div>
+      <div class="step" style="left: 497px; top: 1450px; width: 140px;"><span class="n">18</span>Bayar tagihan &rarr; barang dikirim &amp; sampai 📦</div>
+      <div class="step end"      style="left: 497px; top: 1530px;">Selesai ✓</div>
+
+      <svg class="arrows" width="710" height="1560" viewBox="0 0 710 1560">
+        <defs>
+          <marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <!-- 1->2 -->
+        <line x1="71" y1="46" x2="71" y2="66" marker-end="url(#m)"/>
+        <!-- setup -> kalkulator (Super ke Lead) -->
+        <path d="M71,130 L71,135 L213,135 L213,138" marker-end="url(#m)"/>
+        <!-- kalkulator -> katalog (Lead ke Admin) -->
+        <path d="M213,200 L213,205 L355,205 L355,208" marker-end="url(#m)"/>
+        <!-- katalog -> create buyer (Admin ke Lead) -->
+        <path d="M355,270 L355,275 L213,275 L213,278" marker-end="url(#m)"/>
+        <!-- create buyer -> buyer aktif (Lead ke Buyer) -->
+        <path d="M213,340 L213,345 L497,345 L497,348" marker-end="url(#m)"/>
+        <!-- buyer aktif -> login -->
+        <line x1="497" y1="410" x2="497" y2="420" marker-end="url(#m)"/>
+        <!-- login -> pilih WH & hitung -->
+        <line x1="497" y1="500" x2="497" y2="510" marker-end="url(#m)"/>
+        <!-- hitung -> chat -->
+        <line x1="497" y1="570" x2="497" y2="580" marker-end="url(#m)"/>
+        <!-- chat -> 3 jalur forum paralel -->
+        <line x1="497" y1="628" x2="497" y2="644" marker-end="url(#m)"/>
+        <path d="M497,628 L497,638 L355,638 L355,644" marker-end="url(#m)"/>
+        <path d="M497,628 L497,638 L639,638 L639,644" marker-end="url(#m)"/>
+        <!-- chat paralel -> transaksi (converge) -->
+        <line x1="497" y1="693" x2="497" y2="703" marker-end="url(#m)"/>
+        <path d="M355,693 L355,701 L490,701 L490,704" marker-end="url(#m)"/>
+        <path d="M639,693 L639,701 L504,701 L504,704" marker-end="url(#m)"/>
+        <!-- 10 -> 11 -->
+        <path d="M497,767 L497,774 L355,774 L355,783" marker-end="url(#m)"/>
+        <!-- 11 -> 12 -->
+        <path d="M355,847 L355,852 L497,852 L497,855" marker-end="url(#m)"/>
+        <!-- 12 -> 13 -->
+        <path d="M497,935 L497,938 L213,938 L213,940" marker-end="url(#m)"/>
+        <!-- 13 -> 14 -->
+        <path d="M213,990 L213,998 L355,998 L355,1005" marker-end="url(#m)"/>
+        <!-- 14 -> 15 -->
+        <line x1="355" y1="1085" x2="355" y2="1133" marker-end="url(#m)"/>
+        <!-- 15 -> 16 -->
+        <path d="M355,1227 L355,1230 L497,1230 L497,1232" marker-end="url(#m)"/>
+        <!-- 16 -> 17 -->
+        <path d="M497,1310 L497,1312 L355,1312 L355,1313" marker-end="url(#m)"/>
+        <!-- 17 -> 18 -->
+        <path d="M355,1407 L355,1409 L497,1409 L497,1410" marker-end="url(#m)"/>
+        <!-- 18 -> selesai -->
+        <line x1="497" y1="1490" x2="497" y2="1507" marker-end="url(#m)"/>
+      </svg>
+    </div>
+  </div>
+  </div>
+</body>
+</html>
