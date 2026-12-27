@@ -75,12 +75,152 @@ Platform e-commerce cross-border yang memungkinkan pengguna memilih produk dari 
 - `POST /verifikasi/pembayaran` - Verifikasi pembayaran
 - `POST /pajak/input` - Input tagihan pajak
 
-### 3.6 Data Schema Highlights
-- **users**: role_id, display_name, kode_unik_4digit, status (active/pending/suspended)
-- **transactions**: user_id, admin_wh_id, admin_ina_id, negara, kategori, harga, resi, status, tanggal_buat, masa_bayar (24jam), denda
-- **products**: user_id, link_produk, kategori, negara_asal
-- **taxes**: admin_id, nominal, masa_berlaku, status_bayar
-- **settings**: kalkulator_negara, kalkulator_kategori, rate_per_kategori
+### 3.6 Database Schema (Option 3: Single Role + Permission-Based)
+
+**Desain Database menggunakan Spatie Laravel Permission + Tabel Log Komplit:**
+
+#### 1. Tabel `users`
+| Field | Type | Description |
+|-------|------|-------------|
+| id | unsignedBigInteger | Primary Key |
+| name | string (255) | Nama lengkap user |
+| email | string (255) | Email (unique) |
+| password | string (255) | Hash password |
+| role_id | unsignedBigInteger | FK ke roles (default: null untuk guest) |
+| display_name | string (255) | Nama tampilan (untuk buyer: kode 4 digit) |
+| kode_unik_4digit | string (10) | Unik untuk buyer setelah diapproval |
+| status | enum ('active','pending','suspended') | Default: pending |
+| email_verified_at | timestamp | Untuk email verification |
+| remember_token | string | Untuk remember me |
+| created_at | timestamp |
+| updated_at | timestamp |
+
+#### 2. Tabel `roles` (Spatie Laravel Permission)
+| Field | Type | Description |
+|-------|------|-------------|
+| id | unsignedBigInteger | Primary Key |
+| name | string (255) | Name: 'super_admin', 'lead_admin', 'admin' |
+| guard_name | string (255) | Default: 'web' |
+| created_at | timestamp |
+| updated_at | timestamp |
+
+#### 3. Tabel `permissions` (Spatie Laravel Permission)
+| Field | Type | Description |
+|-------|------|-------------|
+| id | unsignedBigInteger | Primary Key |
+| name | string (255) | Contoh: 'input-harga-resi', 'input-tax', 'view-admin-logs' |
+| guard_name | string (255) | Default: 'web' |
+| group_name | string (optional) | Grup modul: 'transaksi', 'pajak', 'setting' |
+| created_at | timestamp |
+| updated_at | timestamp |
+
+#### 4. Tabel `admin_logs` (Tracking Semua Aktivitas Admin)
+| Field | Type | Description |
+|-------|------|-------------|
+| id | unsignedBigInteger | Primary Key |
+| user_id | unsignedBigInteger | FK ke users (siapa yang melakukan) |
+| action | enum ('login','logout','input_harga','verifikasi_pembayaran','input_tax','etc') | Aksi yang dilakukan |
+| module | enum ('transaksi','pajak','setting','auth','laporan') | Modul sistem |
+| details | text | Keterangan detail (parameter, sebelum Sesudah) |
+| ip_address | string (45) | IP address penggunanya |
+| user_agent | text | Browser/Device info |
+| created_at | timestamp |
+
+#### 5. Tabel `transactions` (Alur 18 Langkah)
+| Field | Type | Description |
+|-------|------|-------------|
+| id | unsignedBigInteger | Primary Key |
+| user_id | unsignedBigInteger | FK ke buyer |
+| admin_wh_id | unsignedBigInteger | FK ke admin WH (null jika belum) |
+| admin_ina_id | unsignedBigInteger | FK ke admin INA (null jika belum) |
+| negara | enum ('CN','JP','KR') | Negara tujuan |
+| kategori | enum ('...') | Kategori produk |
+| harga | decimal | Harga jual |
+| resi | string (100) | Nomor resi pengiriman |
+| status | enum ('pending','paid','shipped','completed','cancelled') |
+| invoice_time | timestamp | Waktu invoice dibuat |
+| masa_bayar_habis | timestamp | Batas 24 jam pembayaran |
+| denda_pajak | decimal | Denda tagihan pajak |
+| created_at | timestamp |
+| updated_at | timestamp |
+
+#### 6. Tabel `settings` (Konfigurasi Sistem)
+| Field | Type | Description |
+|-------|------|-------------|
+| key | string (255) | Nama setting (unique) |
+| value | text | Nilai setting |
+| deskripsi | text | Keterangan |
+| updated_by | unsignedBigInteger | Siapa yang update |
+| updated_at | timestamp |
+
+Contoh isi `settings`:
+- `kalkulator_negara` → "CN,JP,KR"
+- `kalkulator_kategori` → "pakaian,aksesoris,hiburan"
+- `rate_cn` → "10000" (rate per kategori)
+- `denda_pajak_per_hari` → "2000"
+- `masa_bayar_invoice_jam` → "24"
+
+#### 7. Tabel `products` (Katalog Produk)
+| Field | Type | Description |
+|-------|------|-------------|
+| id | unsignedBigInteger | Primary Key |
+| user_id | unsignedBigInteger | FK ke pemilik (buyer) |
+| link_produk | string (255) | Link produk asli marketplace |
+| kategori | enum | Kategori produk |
+| negara_asal | enum | CN/JP/KR |
+| status | enum | 'active','inactive' |
+| created_at | timestamp |
+
+---
+
+### 3.6 Lanjutan: Spatie Permission Groups
+
+Setelah desain di atas, permission bisa digrupkan menjadi:
+
+| Grup | Permission Contoh |
+|------|------------------|
+| `transaksi` | `input-harga-resi`, `verifikasi-pembayaran`, `input-resi`, `cek-stock` |
+| `pajak` | `input-tax`, `fee-packing-kurir`, `setting-denda` |
+| `setting` | `manage-users`, `set-rate-kalkulator`, `view-logs`, `export-data` |
+| `laporan` | `export-pdf`, `export-excel`, `view-analytics` |
+
+**Cara Assign di Seeder:**
+```php
+$user->assignRole('admin');
+$user->givePermissionTo([
+    'transaksi.input-harga-resi',
+    'pajak.input-tax', 
+    'setting.view-logs'
+]);
+```
+
+**Filter Menu berdasarkan Permission di Blade:**
+```blade
+@can('transaksi.input-harga-resi')
+    <li>Input Harga & Resi</li>
+@endcan
+
+@can('pajak.input-tax')
+    <li>Input Pajak</li>
+@endcan
+
+@can('setting.view-logs')
+    <li>Lihat Log Aktivitas</li>
+@endcan
+```
+
+**Hanya Super Admin Bisa Lihat Semua Log:**
+```php
+// Middleware atau cek di controller
+if (auth()->user()->hasRole('super_admin')) {
+    $logs = AdminLog::all();
+} else {
+    $logs = AdminLog::where('user_id', auth()->id())->get();
+}
+```
+
+---
+*Database desain di atas mengikuti Option 3 PRD: satu role admin + permission-based, dengan tracking log lengkap untuk kebutuhan audit dan monitoring 18 langkah transaksi.*
 
 ### 3.7 Acceptance Criteria
 1. Seluruh 18 langkah alur tercover dari mulai hingga selesai
