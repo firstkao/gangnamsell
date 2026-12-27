@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; padding: 20px; background: #fafcff; font-family: Arial, sans-serif; }
+  h2 { color: #2d3748; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+  
+  /* Swimlane Container */
+  .swimlane-container { display: table; width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  
+  /* Lane Header */
+  .swimlane { display: table-cell; vertical-align: top; width: 20%; padding: 10px; }
+  .swimlane-header { background: #2d3748; color: white; padding: 8px 12px; font-weight: bold; font-size: 12px; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+  .swimlane-content { background: #f7fafc; min-height: 400px; padding: 15px; }
+  
+  /* Steps inside lane */
+  .step { padding: 6px 0; border-bottom: 1px solid #e2e8f0; }
+  .step-number { color: #4a5568; font-weight: bold; margin-right: 6px; }
+  .step-desc { color: #2d3748; }
+  .step-role { color: #718096; font-size: 11px; margin-left: 10px; }
+  
+  /* Flow Arrows between lanes */
+  .arrow-row { text-align: center; margin: 10px 0; }
+  .arrow { color: #cbd3e0; font-size: 18px; margin: 0 8px; }
+  
+  /* Key Rules Box */
+  .rules-box { background: #e2e8f0; padding: 15px; margin-top: 20px; border-radius: 6px; }
+  .rules-box h4 { margin: 0 0 10px 0; color: #2d3748; font-size: 13px; }
+  .rules-box ul { margin: 0; padding-left: 20px; }
+  .rules-box li { margin: 4px 0; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h2>GangnamSell - Swimlane Diagram Alur Transaksi</h2>
+
+<!-- Swimlane Container -->
+<div class="swimlane-container">
+  
+  <!-- Super Admin Lane -->
+  <div class="swimlane">
+    <div class="swimlane-header">Super Admin</div>
+    <div class="swimlane-content">
+      <div class="step"><span class="step-number">1</span> <span class="step-desc">Create Lead Admin</span> <span class="step-role">membuat akun</span></div>
+      <div class="step"><span class="step-number">2</span> <span class="step-desc">Assign Modul Akses</span> <span class="step-role">set permission</span></div>
+      <div class="step"><span class="step-number">3</span> <span class="step-desc">Set Kalkulator</span> <span class="step-role">negeri/kategori/rate</span></div>
+      <div class="step"><span class="step-number">4</span> <span class="step-desc">Lock Kalkulator</span> <span class="step-role">kunci parameter</span></div>
+    </div>
+  </div>
+  
+  <!-- Lead Admin Lane -->
+  <div class="swimlane">
+    <div class="swimlane-header">Lead Admin</div>
+    <div class="swimlane-content">
+      <div class="step"><span class="step-number">5</span> <span class="step-desc">Approval Buyer</span> <span class="step-role">setujui pendaftar</span></div>
+      <div class="step"><span class="step-number">6</span> <span class="step-desc">Create Katalog</span> <span class="step-role">daftar produk</span></div>
+    </div>
+  </div>
+  
+  <!-- Admin Lane -->
+  <div class="swimlane">
+    <div class="swimlane-header">Admin</div>
+    <div class="swimlane-content">
+      <div class="step"><span class="step-number">7</span> <span class="step-desc">Input Harga &amp; Resi</span> <span class="step-role">admin masukin harga</span></div>
+      <div class="step"><span class="step-number">8</span> <span class="step-desc">Verifikasi Pembayaran</span> <span class="step-role">LeadAdmin cek manual</span></div>
+      <div class="step"><span class="step-number">9</span> <span class="step-desc">Input Pajak</span> <span class="step-role">tagihan 3 hari</span></div>
+      <div class="step"><span class="step-number">10</span> <span class="step-desc">Fee Packing</span> <span class="step-role">hitung kurir</span></div>
+    </div>
+  </div>
+  
+  <!-- Buyer Lane -->
+  <div class="swimlane">
+    <div class="swimlane-header">Buyer</div>
+    <div class="swimlane-content">
+      <div class="step"><span class="step-number">11</span> <span class="step-desc">Daftar Register</span> <span class="step-role">daftar akun</span></div>
+      <div class="step"><span class="step-number">12</span> <span class="step-desc">Cek Kalkulasi</span> <span class="step-role">lihat harga</span></div>
+      <div class="step"><span class="step-number">13</span> <span class="step-desc">Input Link Produk</span> <span class="step-role">masukkan link</span></div>
+      <div class="step"><span class="step-number">14</span> <span class="step-desc">Input Harga</span> <span class="step-role">masukkan harga</span></div>
+    </div>
+  </div>
+  
+  <!-- Umum Lane -->
+  <div class="swimlane">
+    <div class="swimlane-header">Umum</div>
+    <div class="swimlane-content">
+      <div class="step"><span class="step-number">15</span> <span class="step-desc">Lihat Katalog</span> <span class="step-role">pengunjung</span></div>
+    </div>
+  </div>
+  
+</div>
+
+<!-- Flow Arrows between lanes -->
+<div class="arrow-row">
+  <span class="arrow">↓</span>
+  <span class="arrow">↓</span>
+  <span class="arrow">↓</span>
+  <span class="arrow">↓</span>
+  <span class="arrow">↓</span>
+</div>
+
+<!-- Key Rules -->
+<div class="rules-box">
+  <h4>Key Rules (dari PRD.md)</h4>
+  <ul>
+    <li>Invoice: 24 jam dari input, terlambat = denda Rp2.000/hari</li>
+    <li>Tagihan pajak: Maksimal 3 hari, terlambat = denda</li>
+    <li>Timer 30 hari: Setiap buyer active punya 30 hari order pertama, lewat = status inactive, harus daftar ulang</li>
+    <li>Jika pendaftaran ditolak oleh Lead Admin → wajib daftar ulang pakai email/username BARU</li>
+    <li>Role hierarchy: Super Admin > Lead Admin > Admin > Buyer > Umum</li>
+    <li>Pembayaran: Manual approve oleh Lead Admin (cek bukti transfer), bukan otomatis</li>
+    <li>RajaOngkir: Kalkulasi ongkir kurir opsional, diaktifkan via settings</li>
+  </ul>
+</div>
+
+</body>
+</html>
