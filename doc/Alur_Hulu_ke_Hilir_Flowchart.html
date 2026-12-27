@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style id="t3-theme">
+:root{
+  color-scheme:dark;
+  --background:#141414;
+  --foreground:#f2f2f2;
+  --muted:#333333;
+  --muted-foreground:#b0b0b0;
+  --card:#232323;
+  --card-foreground:#f2f2f2;
+  --popover:#232323;
+  --popover-foreground:#f2f2f2;
+  --secondary:#333333;
+  --secondary-foreground:#f2f2f2;
+  --border:#454545;
+  --input:#454545;
+  --ring:#8f37ff;
+  --primary:#8f37ff;
+  --primary-foreground:#ffffff;
+  --accent:#8f37ff;
+  --accent-foreground:#ffffff;
+  --accent-surface:#333333;
+  --accent-surface-foreground:#f2f2f2;
+  --destructive:#fb414a;
+  --destructive-foreground:#ff6467;
+  --destructive-surface:#301214;
+  --warning:#fe9a00;
+  --warning-foreground:#ff8a4c;
+  --warning-surface:#3b2c25;
+  --success:#10b981;
+  --success-foreground:#34d399;
+  --info:#3b82f6;
+  --font-sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --font-mospace:ui-monospace,SFMono-Regular,SF Mono,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  --radius:0.5rem;
+}
+</style>
+</head>
+<body class="dark min-h-screen bg-gray-900 text-white">
+
+<div class="max-w-8xl mx-auto p-4">
+
+  <!-- SWIMLANE FLOWCHART HEADER -->
+  <div class="mb-6 text-center">
+    <h1 class="text-2xl font-bold mb-2">GangnamSell - Alur Transaksi</h1>
+    <p class="text-sm text-gray-400">Swimlane Flowchart - Desktop View (1000px)</p>
+  </div>
+
+  <!-- SWIMLANE CHART SVG -->
+  <svg class="w-full h-auto border rounded my-4" viewBox="0 0 1000 550" style="background-color: var(--background); border: 1px solid var(--border);">
+    
+    <!-- SWIMLANE LANES (horizontal) -->
+    <g fill="none" stroke="#3f3f4f" stroke-width="1">
+      
+      <!-- Super Admin Lane -->
+      <rect x="50" y="40" width="150" height="480" rx="8" fill="none" stroke="--primary" stroke-width="2"/>
+      <text x="125" y="70" text-anchor="middle" font-size="12" fill="#f2f2f2">Super Admin</text>
+      
+      <!-- Lead Admin Lane -->
+      <rect x="230" y="40" width="150" height="480" rx="8" fill="none" stroke="--primary" stroke-width="2"/>
+      <text x="305" y="70" text-anchor="middle" font-size="12" fill="#f2f2f2">Lead Admin</text>
+      
+      <!-- Admin Lane -->
+      <rect x="410" y="40" width="150" height="480" rx="8" fill="none" stroke="--primary" stroke-width="2"/>
+      <text x="485" y="70" text-anchor="middle" font-size="12" fill="#f2f2f2">Admin</text>
+      
+      <!-- Buyer Lane -->
+      <rect x="590" y="40" width="150" height="480" rx="8" fill="none" stroke="--primary" stroke-width="2"/>
+      <text x="665" y="70" text-anchor="middle" font-size="12" fill="#f2f2f2">Buyer</text>
+      
+      <!-- Umum Lane -->
+      <rect x="770" y="40" width="150" height="480" rx="8" fill="none" stroke="--primary" stroke-width="2"/>
+      <text x="845" y="70" text-anchor="middle" font-size="12" fill="#f2f2f2">Umum</text>
+      
+    </g>
+    
+    <!-- FLOW ARROWS (horizontal main flow) -->
+    <g fill="none" stroke="--muted" stroke-width="2" marker-end="url(#arrow)">
+      
+      <!-- Main horizontal flow line -->
+      <line x1="200" y1="100" x2="900" y2="100"/>
+      <line x1="200" y1="180" x2="900" y2="180"/>
+      <line x1="200" y1="260" x2="900" y2="260"/>
+      <line x1="200" y1="340" x2="900" y2="340"/>
+      <line x1="200" y1="420" x2="900" y2="420"/>
+      
+    </g>
+    
+    <!-- ACTIVITY BOXES & FLOW -->
+    <g fill="none" stroke="--primary" stroke-width="2">
+      
+      <!-- SUPER ADMIN ACTIVITIES -->
+      <!-- Create Lead Admin -->
+      <rect x="50" y="100" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="125" y="130" text-anchor="middle" font-size="10" fill="#6b7280">Create Lead Admin</text>
+      <!-- Arrow down to Lead Admin lane -->
+      <line x1="130" y1="155" x2="130" y2="180"/>
+      <line x1="130" y1="180" x2="230" y2="180"/>
+      
+      <!-- Assign Modul -->
+      <rect x="50" y="180" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="125" y="210" text-anchor="middle" font-size="10" fill="#6b7280">Assign Modul Akses</text>
+      <line x1="130" y1="235" x2="130" y2="260"/>
+      <line x1="130" y1="260" x2="230" y2="260"/>
+      
+      <!-- Set Kalkulator -->
+      <rect x="50" y="260" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="125" y="290" text-anchor="middle" font-size="10" fill="#6b7280">Set Kalkulator: Negara/Kategori/Rate</text>
+      <line x1="130" y1="310" x2="130" y2="335"/>
+      <line x1="130" y1="335" x2="230" y2="335"/>
+      
+      <!-- Lock Kalkulator -->
+      <rect x="50" y="340" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="125" y="370" text-anchor="middle" font-size="10" fill="#6b7280">Lock Kalkulator (Terkunci)</text>
+      <line x1="130" y1="395" x2="130" y2="420"/>
+      <line x1="130" y1="420" x2="230" y2="420"/>
+      
+      <!-- Lead Admin Activities -->
+      <!-- Approval Buyer -->
+      <rect x="230" y="100" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="305" y="130" text-anchor="middle" font-size="10" fill="#6b7280">Approval Buyer</text>
+      <line x1="310" y1="155" x2="310" y2="180"/>
+      <line x1="310" y1="180" x2="410" y2="180"/>
+      
+      <!-- Create Katalog -->
+      <rect x="230" y="180" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="305" y="210" text-anchor="middle" font-size="10" fill="#6b7280">Create Katalog & Produk</text>
+      <line x1="310" y1="235" x2="310" y2="260"/>
+      <line x1="310" y1="260" x2="410" y2="260"/>
+      
+      <!-- Admin Activities -->
+      <!-- Input Harga/Resi -->
+      <rect x="410" y="100" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="485" y="130" text-anchor="middle" font-size="10" fill="#6b7280">Input Harga & Resi</text>
+      <line x1="480" y1="155" x2="480" y2="180"/>
+      <line x1="480" y1="180" x2="590" y2="180"/>
+      
+      <!-- Verifikasi Pembayaran -->
+      <rect x="410" y="180" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="485" y="210" text-anchor="middle" font-size="10" fill="#6b7280">(Lead Admin) Verifikasi Pembayaran</text>
+      <line x1="480" y1="235" x2="480" y2="260"/>
+      <line x1="480" y1="260" x2="590" y2="260"/>
+      
+      <!-- Input Tax -->
+      <rect x="410" y="260" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="485" y="290" text-anchor="middle" font-size="10" fill="#6b7280">Input Pajak & Tagihan</text>
+      <line x1="480" y1="310" x2="480" y2="335"/>
+      <line x1="480" y1="335" x2="590" y2="335"/>
+      
+      <!-- Fee Packing -->
+      <rect x="410" y="340" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="485" y="370" text-anchor="middle" font-size="10" fill="#6b7280">Fee Packing + Kurir</text>
+      <line x1="480" y1="395" x2="480" y2="420"/>
+      <line x1="480" y1="420" x2="590" y2="420"/>
+      
+      <!-- Buyer Activities -->
+      <!-- Daftar/Register -->
+      <rect x="590" y="100" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="665" y="130" text-anchor="middle" font-size="10" fill="#6b7280">Daftar Register</text>
+      <line x1="650" y1="155" x2="650" y2="180"/>
+      <line x1="650" y1="180" x2="770" y2="180"/>
+      
+      <!-- Cek Kalkulasi -->
+      <rect x="590" y="180" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="665" y="210" text-anchor="middle" font-size="10" fill="#6b7280">Cek Kalkulasi Harga</text>
+      <line x1="650" y1="235" x2="650" y2="260"/>
+      <line x1="650" y1="260" x2="770" y2="260"/>
+      
+      <!-- Input Link Produk -->
+      <rect x="590" y="260" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="665" y="290" text-anchor="middle" font-size="10" fill="#6b7280">Input Link Produk</text>
+      <line x1="650" y1="310" x2="650" y2="335"/>
+      <line x1="650" y1="335" x2="770" y2="335"/>
+      
+      <!-- Input Harga Produk -->
+      <rect x="590" y="340" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="665" y="370" text-anchor="middle" font-size="10" fill="#6b7280">Input Harga Produk (+ Resi)</text>
+      <line x1="650" y1="395" x2="650" y2="420"/>
+      <line x1="650" y1="420" x2="770" y2="420"/>
+      
+      <!-- Umum Activities -->
+      <!-- Lihat Katalog -->
+      <rect x="770" y="100" width="150" height="60" rx="6" fill="#232323"/>
+      <text x="845" y="130" text-anchor="middle" font-size="10" fill="#6b7280">Lihat Katalog</text>
+      <line x1="820" y1="155" x2="820" y2="180"/>
+      <line x1="820" y1="180" x2="900" y2="180"/>
+      
+    </g>
+    
+    <!-- DECISION DIAMONDS -->
+    <g fill="#f87171" stroke="#f87171" stroke-width="1">
+      
+      <!-- Invoice 24 Jam Decision -->
+      <polygon points="560,110 580,90 600,110 590,120 590,100"/>
+      <text x="580" y="115" text-anchor="middle" font-size="9" fill="#f2f2f2">Invoice 24 Jam</text>
+      
+      <!-- Tagihan 3 Hari Decision -->
+      <polygon points="560,230 580,210 600,230 590,220 590,210"/>
+      <text x="580" y="235" text-anchor="middle" font-size="9" fill="#f2f2f2">Tagihan 3 Hari</text>
+      
+      <!-- Denda Decision -->
+      <polygon points="560,350 580,330 600,350 590,340 590,330"/>
+      <text x="580" y="355" text-anchor="middle" font-size="9" fill="#f2f2f2">Denda 2rb/hari</text>
+      
+    </g>
+    
+    <!-- ARROW DEFINTION -->
+defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto" fill="--muted">
+        <path d="M0,0 L0,6 L9,3 z"/>
+      </marker>
+    </defs>
+    
+  </svg>
+  
+  <!-- MOBILE VIEW COMPARISON -->
+  <div class="mt-8 p-4 bg-gray-800 rounded">
+    <h2 class="font-medium mb-3 text-gray-300">📱 Mobile View (360px) - Vertical Stack</h2>
+    <div class="grid grid-cols-2 gap-2 text-xs text-gray-300">
+      <div>
+        <strong>Flow:</strong> Vertikal atas-bawah<br>
+        <strong>Role per screen:</strong> 1 role saja<br>
+        <strong>Navigasi:</strong> Hamburger menu<br>
+        <strong>Form:</strong> Full-width<br>
+        <strong>Focus:</strong> Satu langkah per screen
+      </div>
+      <div>
+        <strong>Key Rules:</strong><br>
+        - Invoice: 24 jam<br>
+        - Tagihan: 3 hari max<br>
+        - Denda: Rp2.000/hari<br>
+        - Role: Super > Lead > Admin > Buyer > Umum
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY LEGEND -->
+  <div class="mt-8 p-4 bg-gray-800 rounded">
+    <h3 class="font-medium mb-3 text-gray-300">⚙️ Kunci Sistem ( dari PRD.md )</h3>
+    <div grid grid-cols-2 gap-2 text-sm text-gray-300>
+      <div>
+        <p><strong>Timer 30 Hari:</strong> Setiap buyer active punya 30 hari buat order pertama. Jika lewat, status jadi inactive, harus daftar ulang.</p>
+        <p><strong>Manual Approval:</strong> Lead Admin verify pembayaran manual, cek bukti transfer. Bukan auto.</p>
+        <p><strong>RajaOngkir:</strong> Kalkulasi ongkir kurir opsional, bisa diaktifkan via settings.</p>
+      </div>
+      <div>
+        <p><strong>Rejection Rule:</strong> Jika pendaftaran ditolak, user wajib daftar ulang pakai email/username baru.</p>
+        <p><strong>Single Admin Role:</strong> Tidak ada pemisahan Admin WH/Admin INA. Akses di-set via permission.</p>
+        <p><strong>Pembayaran:</strong> 24 jam dari input invoice, lalu denda akrual per hari.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
