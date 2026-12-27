@@ -6,14 +6,14 @@ Platform e-commerce cross-border yang memungkinkan pengguna memilih produk dari 
 ## 2. Target Users
 - **Super Admin**: Pengelola sistem utama, manajemen user & modul
 - **Lead Admin**: Koordinator, bisa membuat buyer, approval pengguna
-- **Admin WH (Warehouse)**: Operator gudang, input harga/resi, laporan
+- **Admin**: Operator sistem, input harga/resi, laporan (menu/modul bisa di-set per user)
 - **Buyer**: Purchaser aktif, melakukan transaksi dan pembayaran
 - **Umum**: Pengunjung publik (bisa melihat katalog namun tidak transaksi)
 
 ## 3. Core Features & Requirements
 
 ### 3.1 Auth & Role Management
-- Multi-role system: Super Admin > Lead Admin > Admin WH > Buyer > Umum
+- Multi-role system: Super Admin > Lead Admin > Admin > Buyer > Umum
 - Authentication: Register, Login, Reset Password
 - Authorization per role (spatie/laravel-permission)
 - Email verification untuk pendaftaran
@@ -38,13 +38,13 @@ Platform e-commerce cross-border yang memungkinkan pengguna memilih produk dari 
 
 #### Transaksi & Pembayaran
 10. **Input link produk** - Validasi dan simpan link produk
-11. **(Admin WH) Laporan: input harga (+ resi)** - Admin gudang memasukkan harga dan nomor resi
+11. **(Admin) Laporan: input harga (+ resi)** - Admin memasukkan harga dan nomor resi
 12. **Invoice — bayar maks 24 jam ⏰ telat = denda** - Pembuatan invoice dengan batas waktu 24 jam, terlambat dikenakan denda
-13. **Verifikasi pembayaran ✓** - Konfirmasi pembayaran sukses
-14. **(Admin WH) Input resi &rarr; waiting/packing &rarr; kirim ke Indo** - Input resi pengiriman, status waiting, packing, dikirim ke Indonesia
-15. **(Admin INA) Input tax &rarr; tagihan maks 3 hari (denda 2rb/hari, semua jenis)** - Input pajak, tagihan maks 3 hari, denda Rp2.000 per hari
+13. **(Lead Admin) Verifikasi pembayaran manual ✓** - Lead Admin menyetujui pembayaran setelah cek bukti transfer (manual, tidak otomatis)
+14. **(Admin) Input resi &rarr; waiting/packing &rarr; kirim ke Indo** - Input resi pengiriman, status waiting, packing, dikirim ke Indonesia
+15. **(Admin) Input tax &rarr; tagihan maks 3 hari (denda 2rb/hari, semua jenis)** - Input pajak, tagihan maks 3 hari, denda Rp2.000 per hari
 16. **Pilih: langsung CO (checkout) / nimbun — boleh gabung WH lain** - Pilihan pembayaran CO atau collects, bisa menggabungkan dengan WH lain
-17. **(Admin INA) Fee packing + kurir / penyesuaian CO Shopee &rarr; resi lokal** - Hitung fee packing, biaya kurir, penyesuaian jika CO Shopee
+17. **(Admin) Fee packing + kurir / penyesuaian CO Shopee &rarr; resi lokal** - Hitung fee packing, biaya kurir (bisa via RajaOngkir), penyesuaian jika CO Shopee
 18. **Bayar tagihan &rarr; barang dikirim &amp; sampai 📦** - Pembayaran tagihan akhir, barang dikirim dan sampai tujuan
 
 ### 3.3 Technical Requirements
@@ -54,6 +54,7 @@ Platform e-commerce cross-border yang memungkinkan pengguna memilih produk dari 
 - Frontend: Blade templates dengan Tailwind CSS (atau Livewire)
 - Authentication: Laravel Sanctum atau Laravel Breeze
 - Authorization: Spatie Laravel Permission
+- Shipping: RajaOngkir API untuk kalkulasi ongkir kurir (opsional, bisa diaktifkan di settings)
 - Responsive: Mobile-first design
 - Export/Report: PDF laporan transaksi, tagihan, pajak
 
@@ -131,8 +132,7 @@ Platform e-commerce cross-border yang memungkinkan pengguna memilih produk dari 
 |-------|------|-------------|
 | id | unsignedBigInteger | Primary Key |
 | user_id | unsignedBigInteger | FK ke buyer |
-| admin_wh_id | unsignedBigInteger | FK ke admin WH (null jika belum) |
-| admin_ina_id | unsignedBigInteger | FK ke admin INA (null jika belum) |
+| admin_id | unsignedBigInteger | FK ke admin (null jika belum) |
 | negara | enum ('CN','JP','KR') | Negara tujuan |
 | kategori | enum ('...') | Kategori produk |
 | harga | decimal | Harga jual |
@@ -159,6 +159,8 @@ Contoh isi `settings`:
 - `rate_cn` → "10000" (rate per kategori)
 - `denda_pajak_per_hari` → "2000"
 - `masa_bayar_invoice_jam` → "24"
+- `rajaongkir_enabled` → "true/false"
+- `rajaongkir_api_key` → "<api key>"
 
 #### 7. Tabel `products` (Katalog Produk)
 | Field | Type | Description |
@@ -239,7 +241,7 @@ if (auth()->user()->hasRole('super_admin')) {
 
 ### 3.9 Priority Matrix
 - **P0 (Wajib)**: Alur transaksi 1-8, Auth & Role, Kalkulasi harga, Invoice 24jam
-- **P1 (Penting)**: Verifikasi pembayaran, Input resi/tax, Chat fitting, Export laporan
+- **P1 (Penting)**: Verifikasi pembayaran (manual approve Lead Admin), Input resi/tax, Chat fitting, Export laporan
 - **P2 (Nice to have)**: Integrasi shipping otomatis, Auto-notifikasi, Analytics dashboard
 
 ---

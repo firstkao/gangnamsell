@@ -1,7 +1,7 @@
 # SWIMLANE RINCI: GangnamSell - Alur Hulu ke Hilir
 
 ## Gambaran Umum
-File ini merinci setiap langkah dalam alur transaksi cross-border dari setup role hingga selesai, berdasarkan visual "Alur Hulu ke Hilir — Start to End". Setiap langkah ditempatkan di area yang tepat antar role (Super Admin, Lead Admin, Admin WH, Admin INA, Buyer).
+File ini merinci setiap langkah dalam alur transaksi cross-border dari setup role hingga selesai, berdasarkan visual "Alur Hulu ke Hilir — Start to End". Setiap langkah ditempatkan di area yang tepat antar role (Super Admin, Lead Admin, Admin, Admin, Buyer).
 
 ## Tabel Rincian Langkah per Area
 
@@ -27,20 +27,20 @@ File ini merinci setiap langkah dalam alur transaksi cross-border dari setup rol
 | 9 | **Forum paralel (3 jalur)** | - Chat umum - chat biasa<br>- Baca & balas (OFFICIAL)<br>- Ikut chat umum | Buyer |
 | 10 | **Pilih kategori &rarr; input link produk** | Buyer memilih kategori dan memasukkan link produk dari marketplace Cina/Japan/Korea. Link divalidasi sistem. | Buyer |
 
-### AREA: ADMIN WH (Warehouse - Tengah kanan)
+### AREA: ADMIN (Tengah kanan)
 | No | Langkah | Detail | Catatan |
 |----|---------|--------|---------|
-| 11 | **(Admin WH) Laporan: input harga (+ resi)** | Admin gudang memasukkan harga jual produk dan nomor resi pengiriman. Data ini menjadi basis untuk invoice selanjutnya. | Harga harus sesuai dengan kalkulasi |
+| 11 | **(Admin) Laporan: input harga (+ resi)** | Admin memasukkan harga jual produk dan nomor resi pengiriman. Data ini menjadi basis untuk invoice selanjutnya. | Harga harus sesuai dengan kalkulasi |
 | 12 | **Invoice — bayar maks 24 jam ⏰ telat = denda** | Sistem generate invoice dengan batas waktu 24 jam dari waktu input. Terlambat bayar → dikenakan denda (aturan diatur di settings). | Critical path - waktu batas ketat |
-| 13 | **Verifikasi pembayaran ✓** | Konfirmasi bahwa pembayaran invoice telah diterima. Status transaksi berganti dari "pending payment" ke "paid". | Admin atau sistem otomatis |
+| 13 | **(Lead Admin) Verifikasi pembayaran manual ✓** | Lead Admin menyetujui pembayaran setelah cek bukti transfer. Status transaksi berganti dari "pending payment" ke "paid". | Manual, tidak otomatis |
 
-### AREA: ADMIN INA (Indonesia - Kanan)
+### AREA: ADMIN (Indonesia - Kanan)
 | No | Langkah | Detail | Denda/Penalty |
 |----|---------|--------|---------------|
-| 14 | **(Admin INA) Input resi &rarr; waiting/packing &rarr; kirim ke Indo** | Setelah pembayaran diverifikasi, admin Indonesia memasukkan resi pengiriman. Status: waiting → packing → dikirim ke Indonesia. | - |
-| 15 | **(Admin INA) Input tax &rarr; tagihan maks 3 hari (denda 2rb/hari, semua jenis)** | Input tagihan pajak. Wajib dibayar maksimal 3 hari. Denda Rp2.000 per hari jika terlambat. Berlaku untuk semua jenis pajak. | **Rp2.000/hari** |
+| 14 | **(Admin) Input resi &rarr; waiting/packing &rarr; kirim ke Indo** | Setelah pembayaran diverifikasi, admin Indonesia memasukkan resi pengiriman. Status: waiting → packing → dikirim ke Indonesia. | - |
+| 15 | **(Admin) Input tax &rarr; tagihan maks 3 hari (denda 2rb/hari, semua jenis)** | Input tagihan pajak. Wajib dibayar maksimal 3 hari. Denda Rp2.000 per hari jika terlambat. Berlaku untuk semua jenis pajak. | **Rp2.000/hari** |
 | 16 | **Pilih: langsung CO (checkout) / nimbun — boleh gabung WH lain** | Pilihan pembayaran: - CO (Collect on Delivery): Bayar saat barang tiba - Nimbun: Menumpuk pembayaran - Boleh gabung dengan WH lain untuk total yang lebih besar | - |
-| 17 | **(Admin INA) Fee packing + kurir / penyesuaian CO Shopee &rarr; resi lokal** | Hitung fee packing, biaya kurir, dan penyesuaian harga jika menggunakan CO Shopee. Terakhir menghasilkan resi lokal untuk pengiriman domestik. | - |
+| 17 | **(Admin) Fee packing + kurir / penyesuaian CO Shopee &rarr; resi lokal** | Hitung fee packing, biaya kurir, dan penyesuaian harga jika menggunakan CO Shopee. Terakhir menghasilkan resi lokal untuk pengiriman domestik. | - |
 | 18 | **Bayar tagihan &rarr; barang dikirim &amp; sampai 📦** | Pembayaran tagihan akhir (termasuk pajak dan fee). Barang dikirim ke alamat buyer dan sampai tujuan. | - |
 
 ## Visual Flow Summary
@@ -59,13 +59,13 @@ SUPER ADMIN              LEAD ADMIN              BUYER
 │                        │                       │
 CENTER                    CENTER                 CENTER
 │                        │                       │
-│  10. Input link produk │  11. Admin WH: input   │  12. Invoice 24jam
+│  10. Input link produk │  11. Admin: input   │  12. Invoice 24jam
 │                       │    harga + resi        │    + denda
 │                        │                       │
-│                       │  13. Verifikasi bayar │  14. Admin WH: input
+│                       │  13. Verifikasi bayar │  14. Admin: input
 │                       │                       │    resi &rarr; waiting
 │                        │                       │
-                       │  15. Admin INA: Input  │
+                       │  15. Admin: Input  │
                        │    tax &rarr; 3 hari   │
                        │    denda 2rb/hari     │
                        │                       │
@@ -89,11 +89,14 @@ CENTER                    CENTER                 CENTER
    - Setiap langkah memiliki dependency (harus berurutan)
 
 3. **Role Hierarchy**:
-   - Super Admin > Lead Admin > Admin WH/INA > Buyer > Umum
+   - Super Admin > Lead Admin > Admin > Buyer > Umum
    - Setiap role hanya bisa melakukan aksi sesuai wewenangnya
 
 4. **Status Flow**:
    - User → Pending approval → Active → Transacting → Completed
+
+5. **Pembayaran**: Verifikasi pembayaran dilakukan manual oleh Lead Admin (cek bukti transfer), bukan otomatis.
+6. **Kurir**: Kalkulasi ongkir kurir bisa menggunakan RajaOngkir API (opsional, diaktifkan via settings).
 
 ## API Endpoints Detail per Langkah
 
@@ -106,13 +109,13 @@ CENTER                    CENTER                 CENTER
 | 7 | `/transaksi/start` | POST | Buyer |
 | 8 | `/chat/kirim` | POST | Semua |
 | 10 | `/produk/link` | POST | Buyer |
-| 11 | `/wh/harga-resi` | POST | Admin WH |
+| 11 | `/wh/harga-resi` | POST | Admin |
 | 12 | `/invoice/generate` | POST | System / Admin |
 | 13 | `/pembayaran/verifikasi` | POST | Admin |
-| 14 | `/resi/input` | POST | Admin WH |
-| 15 | `/pajak/input` | POST | Admin INA |
+| 14 | `/resi/input` | POST | Admin |
+| 15 | `/pajak/input` | POST | Admin |
 | 16 | `/pembayaran/pilih` | POST | Buyer |
-| 17 | `/fee/packing-kurir` | POST | Admin INA |
+| 17 | `/fee/packing-kurir` | POST | Admin |
 | 18 | `/tagihan/bayar` | POST | Buyer |
 
 ## Acceptance Test Cases
