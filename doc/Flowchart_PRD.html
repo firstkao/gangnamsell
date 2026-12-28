@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowchart GangnamSell — turunan PRD.md</title>
+<style>
+  :root{
+    --ink:#0f172a; --muted:#64748b; --line:#475569; --panel:#f8fafc; --border:#e2e8f0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 20px 60px; background:#fff; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .wrap{max-width:1320px;margin:0 auto}
+  header{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:16px}
+  h1{font-size:22px;margin:0 0 6px;letter-spacing:-.3px}
+  .sub{font-size:13px;color:var(--muted);line-height:1.65}
+  .sub b{color:var(--ink)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:10px 24px;margin:16px 0 20px;font-size:12px;color:#334155}
+  .group{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .item{display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .sw{width:15px;height:15px;border-radius:4px;border:1.6px solid}
+  .dec{width:12px;height:12px;background:#fff7ed;border:1.6px solid #ea580c;transform:rotate(45deg);border-radius:2px}
+  .term{width:18px;height:11px;border-radius:99px;background:#1f2937}
+
+  .canvas{border:1px solid var(--border);border-radius:12px;background:#fff;padding:8px}
+  svg{display:block;width:100%;height:auto}
+  svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .lbl{fill:#0f172a;font-size:12.5px;text-anchor:middle}
+  .dlbl{fill:#7c2d12;font-size:11.5px;text-anchor:middle;font-weight:600}
+  .num{fill:#94a3b8;font-size:10px;font-weight:800;text-anchor:middle}
+  .yn{fill:#0f766e;font-size:11px;font-weight:800}
+  .loop{fill:#94a3b8;font-size:10px;text-anchor:middle}
+  .box{stroke-width:1.6}
+  .flow{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+
+  .notes{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+  .card h3{margin:0 0 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .card ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.7;color:#1e293b}
+  .card li b{color:var(--ink)}
+
+  @media print{
+    @page{size:A3 portrait;margin:8mm}
+    body{padding:0}
+    .canvas{border:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Flowchart Alur Sistem — GangnamSell</h1>
+    <div class="sub">
+      Turunan langsung <b>doc/PRD.md</b> &sect;3.2 &mdash; 18 langkah, dengan nomor langkah yang sama seperti di PRD.
+      Simbol standar: <b>oval</b> mulai/selesai &middot; <b>persegi</b> proses &middot; <b>diamond</b> keputusan &middot; <b>panah</b> alur (hijau = Ya, merah putus = Tidak/loop balik).
+    </div>
+  </header>
+
+  <div class="legend">
+    <div class="group">
+      <span class="item"><span class="sw" style="background:#f3e8ff;border-color:#7e22ce"></span>Super Admin</span>
+      <span class="item"><span class="sw" style="background:#dbeafe;border-color:#1d4ed8"></span>Lead Admin / Admin</span>
+      <span class="item"><span class="sw" style="background:#dcfce7;border-color:#15803d"></span>Buyer</span>
+      <span class="item"><span class="sw" style="background:#fef3c7;border-color:#b45309"></span>Invoice / Pajak</span>
+      <span class="item"><span class="sw" style="background:#ffe4e6;border-color:#be123c"></span>Denda / Ditolak</span>
+      <span class="item"><span class="sw" style="background:#f1f5f9;border-color:#334155"></span>Umum / Netral</span>
+    </div>
+    <div class="group">
+      <span class="item"><span class="term"></span>Start / End</span>
+      <span class="item"><span class="dec"></span>Decision</span>
+    </div>
+  </div>
+
+  <div class="canvas">
+  <svg viewBox="0 0 1320 2620" role="img" aria-label="Flowchart 18 langkah alur GangnamSell">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 Z" fill="#475569"></path>
+      </marker>
+      <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 Z" fill="#15803d"></path>
+      </marker>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 Z" fill="#be123c"></path>
+      </marker>
+    </defs>
+
+    <!-- ============ SPINE ARROWS (all start at a box edge) ============ -->
+    <g class="flow">
+      <path d="M660,82 V160" marker-end="url(#ar)"/>            <!-- start -> 1 -->
+      <path d="M660,238 V260" marker-end="url(#ar)"/>            <!-- 1 -> 2 -->
+      <path d="M660,318 V340" marker-end="url(#ar)"/>            <!-- 2 -> 3 -->
+      <path d="M660,398 V420" marker-end="url(#ar)"/>            <!-- 3 -> 4 -->
+      <path d="M660,494 V516" marker-end="url(#ar)"/>            <!-- 4 -> D1 -->
+      <path d="M660,638 V682" marker-end="url(#ar)"/>            <!-- D1 Ya -> 5 -->
+      <path d="M660,760 V782" marker-end="url(#ar)"/>            <!-- 5 -> 6 -->
+      <path d="M660,838 V860" marker-end="url(#ar)"/>            <!-- 6 -> 7 -->
+      <path d="M660,942 V964" marker-end="url(#ar)"/>            <!-- 7 -> 8 -->
+      <path d="M660,1032 V1054" marker-end="url(#ar)"/>          <!-- 8 -> 9 -->
+      <path d="M660,1136 V1158" marker-end="url(#ar)"/>          <!-- 9 -> 10 -->
+      <path d="M660,1244 V1268" marker-end="url(#ar)"/>          <!-- 10 -> D2 -->
+      <path d="M660,1390 V1434" marker-end="url(#ar)"/>          <!-- D2 Ya -> 11 -->
+      <path d="M660,1512 V1536" marker-end="url(#ar)"/>          <!-- 11 -> D3 -->
+      <path d="M660,1658 V1704" marker-end="url(#ar)"/>          <!-- D3 Ya -> 12 -->
+      <path d="M660,1798 V1820" marker-end="url(#ar)"/>          <!-- 12 -> 13 -->
+      <path d="M660,1906 V1930" marker-end="url(#ar)"/>          <!-- 13 -> D4 -->
+      <path d="M660,2052 V2098" marker-end="url(#ar)"/>          <!-- D4 Ya -> D5 -->
+      <path d="M660,2220 V2264" marker-end="url(#ar)"/>          <!-- D5 CO -> 17 -->
+      <path d="M660,2348 V2370" marker-end="url(#ar)"/>          <!-- 17 -> 18 -->
+      <path d="M660,2546 V2562" marker-end="url(#ar)"/>          <!-- 18 -> end -->
+    </g>
+
+    <!-- ============ BRANCH ARROWS (berhenti tepat di tepi kotak tujuan) ============ -->
+    <g class="flow" stroke="#be123c">
+      <!-- D1 Tidak -> R1 (reject) -->
+      <path d="M795,576 H880" marker-end="url(#arr)"/>
+      <!-- R1 -> loop balik ke langkah 4, masuk dari tepi kanan box 4 -->
+      <path d="M880,576 H892 V456 H862" marker-end="url(#arr)"/>
+      <!-- D2 Tidak -> R2 (denda) -->
+      <path d="M795,1328 H880" marker-end="url(#arr)"/>
+      <!-- R2 -> kembali ke langkah 11, masuk dari tepi kanan box 11 -->
+      <path d="M880,1328 H892 V1472 H862" marker-end="url(#arr)"/>
+      <!-- D3 Tidak -> L1 (bayar ditolak), masuk dari bawah -->
+      <path d="M520,1596 H433 V1564" marker-end="url(#arr)"/>
+      <!-- L1 -> loop balik ke langkah 11, masuk dari tepi kiri box 11 -->
+      <path d="M358,1533 H340 V1472 H458" marker-end="url(#arr)"/>
+      <!-- D4 Tidak -> R3 (denda pajak) -->
+      <path d="M795,1990 H880" marker-end="url(#arr)"/>
+      <!-- R3 -> kembali ke langkah 13, masuk dari tepi kanan box 13 -->
+      <path d="M880,1990 H892 V1862 H862" marker-end="url(#arr)"/>
+    </g>
+    <g class="flow" stroke="#b45309">
+      <!-- D5 Nimbun -> L2 (collects) -->
+      <path d="M520,2160 H452" marker-end="url(#arr)"/>
+      <!-- L2 -> gabung ke 17 (fee packing) -->
+      <path d="M305,2194 V2306 H458" marker-end="url(#arr)"/>
+    </g>
+
+    <!-- ============ START / END ============ -->
+    <ellipse cx="660" cy="62" rx="78" ry="20" fill="#1f2937"/>
+    <text x="660" y="67" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle" letter-spacing=".08em">MULAI</text>
+
+    <ellipse cx="660" cy="2586" rx="92" ry="24" fill="#1f2937"/>
+    <text x="660" y="2591" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle" letter-spacing=".08em">SELESAI</text>
+
+    <!-- ============ 18 PROCESS BOXES (nomor = nomor langkah PRD) ============ -->
+    <!-- 1 -->
+    <g>
+      <rect class="box" x="460" y="160" width="400" height="78" rx="8" fill="#f3e8ff" stroke="#7e22ce"/>
+      <text class="num" x="478" y="196">1</text>
+      <text class="lbl" x="664" y="186">Super Admin: Create Lead Admin &amp; Admin</text>
+      <text class="lbl" x="664" y="204">+ assign modul akses per user</text>
+    </g>
+    <!-- 2 -->
+    <g>
+      <rect class="box" x="460" y="260" width="400" height="58" rx="8" fill="#f3e8ff" stroke="#7e22ce"/>
+      <text class="num" x="478" y="293">2</text>
+      <text class="lbl" x="664" y="285">Set kalkulator: negara CN/JP/KR,</text>
+      <text class="lbl" x="664" y="301">kategori, rate &#8594; terkunci (locked)</text>
+    </g>
+    <!-- 3 -->
+    <g>
+      <rect class="box" x="460" y="340" width="400" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+      <text class="num" x="478" y="373">3</text>
+      <text class="lbl" x="664" y="365">Create katalog di modulnya</text>
+      <text class="lbl" x="664" y="381">&#8594; user jadi pemilik katalog</text>
+    </g>
+    <!-- 4 -->
+    <g>
+      <rect class="box" x="460" y="420" width="400" height="74" rx="8" fill="#dcfce7" stroke="#15803d"/>
+      <text class="num" x="478" y="456">4</text>
+      <text class="lbl" x="664" y="446">Buyer: create / register akun</text>
+      <text class="lbl" x="664" y="464">+ verifikasi email &#8594; status pending</text>
+    </g>
+    <!-- D1 -->
+    <g>
+      <polygon class="box" points="660,516 795,576 660,638 525,576" fill="#fff7ed" stroke="#ea580c"/>
+      <text class="dlbl" x="660" y="570">Approval buyer oleh</text>
+      <text class="dlbl" x="660" y="586">Lead Admin?</text>
+    </g>
+    <!-- R1 -->
+    <g>
+      <rect class="box" x="880" y="544" width="320" height="64" rx="8" fill="#ffe4e6" stroke="#be123c"/>
+      <text class="lbl" x="1040" y="572">Ditolak &#8594; daftar ulang</text>
+      <text class="lbl" x="1040" y="588">wajib pakai email baru</text>
+    </g>
+    <!-- 5 -->
+    <g>
+      <rect class="box" x="460" y="682" width="400" height="78" rx="8" fill="#dcfce7" stroke="#15803d"/>
+      <text class="num" x="478" y="718">5</text>
+      <text class="lbl" x="664" y="708">Buyer aktif</text>
+      <text class="lbl" x="664" y="726">display name = kode unik 4 digit</text>
+    </g>
+    <!-- 6 -->
+    <g>
+      <rect class="box" x="460" y="782" width="400" height="56" rx="8" fill="#f1f5f9" stroke="#334155"/>
+      <text class="num" x="478" y="814">6</text>
+      <text class="lbl" x="664" y="806">Login &#183; akun lama: reset password</text>
+      <text class="lbl" x="664" y="822">akun baru: register + approval Lead Admin</text>
+    </g>
+    <!-- 7 -->
+    <g>
+      <rect class="box" x="460" y="860" width="400" height="82" rx="8" fill="#dcfce7" stroke="#15803d"/>
+      <text class="num" x="478" y="898">7</text>
+      <text class="lbl" x="664" y="888">Buyer pilih WH negara (CN/JP/KR)</text>
+      <text class="lbl" x="664" y="906">&amp; kategori &#8594; hitung otomatis</text>
+      <text class="lbl" x="664" y="924">(rate terkunci oleh Super Admin)</text>
+    </g>
+    <!-- 8 -->
+    <g>
+      <rect class="box" x="460" y="964" width="400" height="68" rx="8" fill="#dcfce7" stroke="#15803d"/>
+      <text class="num" x="478" y="1000">8</text>
+      <text class="lbl" x="664" y="990">Buyer pilih kategori produk &#8594;</text>
+      <text class="lbl" x="664" y="1008">input link produk</text>
+    </g>
+    <!-- chat (paralel, bukan langkah bernomor) -->
+    <g>
+      <rect class="box" x="940" y="860" width="330" height="82" rx="8" fill="#f1f5f9" stroke="#334155" stroke-dasharray="5 4"/>
+      <text class="num" x="958" y="890">&#9679;</text>
+      <text class="lbl" x="1105" y="888">Chat umum &amp; chat admin</text>
+      <text class="lbl" x="1105" y="906">tersedia paralel di semua tahap</text>
+      <text class="lbl" x="1105" y="924">(tidak mengubah status transaksi)</text>
+    </g>
+    <g class="flow" stroke-dasharray="4 4">
+      <path d="M860,902 H938" marker-end="url(#ar)"/>
+    </g>
+    <!-- 9 -->
+    <g>
+      <rect class="box" x="460" y="1054" width="400" height="82" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+      <text class="num" x="478" y="1092">9</text>
+      <text class="lbl" x="664" y="1082">(Admin) laporan: input harga produk</text>
+      <text class="lbl" x="664" y="1100">+ input nomor resi</text>
+    </g>
+    <!-- 10 -->
+    <g>
+      <rect class="box" x="460" y="1158" width="400" height="86" rx="8" fill="#fef3c7" stroke="#b45309"/>
+      <text class="num" x="478" y="1196">10</text>
+      <text class="lbl" x="664" y="1186">Invoice diterbitkan</text>
+      <text class="lbl" x="664" y="1204">&#9200; bayar maksimal 24 jam</text>
+      <text class="lbl" x="664" y="1222">telat &#8594; denda</text>
+    </g>
+    <!-- D2 -->
+    <g>
+      <polygon class="box" points="660,1268 795,1328 660,1390 525,1328" fill="#fff7ed" stroke="#ea580c"/>
+      <text class="dlbl" x="660" y="1322">Invoice dibayar</text>
+      <text class="dlbl" x="660" y="1338">&#8804; 24 jam?</text>
+    </g>
+    <!-- R2 -->
+    <g>
+      <rect class="box" x="880" y="1296" width="320" height="64" rx="8" fill="#ffe4e6" stroke="#be123c"/>
+      <text class="lbl" x="1040" y="1324">Telat bayar &#8594; denda</text>
+      <text class="lbl" x="1040" y="1340">invoice tetap harus dibayar</text>
+    </g>
+    <!-- 11 -->
+    <g>
+      <rect class="box" x="460" y="1434" width="400" height="78" rx="8" fill="#dcfce7" stroke="#15803d"/>
+      <text class="num" x="478" y="1470">11</text>
+      <text class="lbl" x="664" y="1460">Buyer upload bukti transfer</text>
+      <text class="lbl" x="664" y="1478">sesuai nominal invoice</text>
+    </g>
+    <!-- D3 -->
+    <g>
+      <polygon class="box" points="660,1536 800,1596 660,1658 520,1596" fill="#fff7ed" stroke="#ea580c"/>
+      <text class="dlbl" x="660" y="1590">(Lead Admin) verifikasi</text>
+      <text class="dlbl" x="660" y="1606">pembayaran manual: valid?</text>
+    </g>
+    <!-- L1 -->
+    <g>
+      <rect class="box" x="358" y="1504" width="150" height="58" rx="8" fill="#ffe4e6" stroke="#be123c"/>
+      <text class="lbl" x="433" y="1528">Bayar ditolak</text>
+      <text class="lbl" x="433" y="1544">&#8594; upload ulang</text>
+    </g>
+    <!-- 12 -->
+    <g>
+      <rect class="box" x="460" y="1704" width="400" height="94" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+      <text class="num" x="478" y="1744">12</text>
+      <text class="lbl" x="664" y="1732">(Admin) input resi &#8594; status</text>
+      <text class="lbl" x="664" y="1750">waiting / packing &#8594; kirim ke Indo</text>
+    </g>
+    <!-- 13 -->
+    <g>
+      <rect class="box" x="460" y="1820" width="400" height="86" rx="8" fill="#fef3c7" stroke="#b45309"/>
+      <text class="num" x="478" y="1858">13</text>
+      <text class="lbl" x="664" y="1848">(Admin) input tax &#8594; terbit tagihan</text>
+      <text class="lbl" x="664" y="1866">&#9200; bayar maksimal 3 hari</text>
+      <text class="lbl" x="664" y="1884">denda Rp2.000/hari (semua jenis)</text>
+    </g>
+    <!-- D4 -->
+    <g>
+      <polygon class="box" points="660,1930 795,1990 660,2052 525,1990" fill="#fff7ed" stroke="#ea580c"/>
+      <text class="dlbl" x="660" y="1984">Tagihan pajak lunas</text>
+      <text class="dlbl" x="660" y="2000">&#8804; 3 hari?</text>
+    </g>
+    <!-- R3 -->
+    <g>
+      <rect class="box" x="880" y="1958" width="320" height="64" rx="8" fill="#ffe4e6" stroke="#be123c"/>
+      <text class="lbl" x="1040" y="1986">Denda Rp2.000 / hari</text>
+      <text class="lbl" x="1040" y="2002">tagihan tetap harus dibayar</text>
+    </g>
+    <!-- D5 -->
+    <g>
+      <polygon class="box" points="660,2098 800,2160 660,2220 520,2160" fill="#fff7ed" stroke="#ea580c"/>
+      <text class="dlbl" x="660" y="2154">Langsung CO (checkout)</text>
+      <text class="dlbl" x="660" y="2170">atau nimbun di WH?</text>
+    </g>
+    <!-- L2 -->
+    <g>
+      <rect class="box" x="160" y="2128" width="290" height="66" rx="8" fill="#fef3c7" stroke="#b45309"/>
+      <text class="lbl" x="305" y="2156">Nimbun (collects) di WH</text>
+      <text class="lbl" x="305" y="2172">boleh gabung dengan WH lain</text>
+    </g>
+    <!-- 14 -->
+    <g>
+      <rect class="box" x="460" y="2264" width="410" height="84" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+      <text class="num" x="478" y="2302">14</text>
+      <text class="lbl" x="664" y="2294">(Admin) fee packing + kurir /</text>
+      <text class="lbl" x="664" y="2312">penyesuaian CO Shopee</text>
+      <text class="lbl" x="664" y="2330">&#8594; terbit resi lokal</text>
+    </g>
+    <!-- 15 -->
+    <g>
+      <rect class="box" x="460" y="2370" width="410" height="76" rx="8" fill="#dcfce7" stroke="#15803d"/>
+      <text class="num" x="478" y="2406">15</text>
+      <text class="lbl" x="664" y="2396">Buyer bayar tagihan akhir</text>
+      <text class="lbl" x="664" y="2414">(fee packing + kurir + pajak)</text>
+    </g>
+    <!-- 16 -->
+    <g>
+      <rect class="box" x="460" y="2470" width="410" height="76" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+      <text class="num" x="478" y="2506">16</text>
+      <text class="lbl" x="664" y="2496">Barang dikirim &amp; sampai</text>
+      <text class="lbl" x="664" y="2514">di alamat buyer &#128230;</text>
+    </g>
+
+    <!-- ============ YA / TIDAK LABELS ============ -->
+    <text class="yn" x="672" y="662">Ya</text>
+    <text class="yn" x="828" y="566">Tidak</text>
+
+    <text class="yn" x="672" y="1414">Ya</text>
+    <text class="yn" x="828" y="1318">Tidak</text>
+
+    <text class="yn" x="672" y="1686">Ya</text>
+    <text class="yn" x="466" y="1618">Tidak</text>
+
+    <text class="yn" x="672" y="2076">Ya</text>
+    <text class="yn" x="828" y="1980">Tidak</text>
+
+    <text class="yn" x="676" y="2246">Ya &#8212; CO</text>
+    <text class="yn" x="486" y="2150">Nimbun</text>
+
+    <!-- ============ LOOP NOTES ============ -->
+    <text class="loop" x="1020" y="532">&#8617; ulangi daftar dengan email baru</text>
+    <text class="loop" x="1020" y="1284">&#8617; bayar lalu lanjut verifikasi</text>
+    <text class="loop" x="300" y="1608">&#8617; upload ulang bukti</text>
+    <text class="loop" x="1020" y="1946">&#8617; bayar sampai lunas</text>
+    <text class="loop" x="200" y="2218">&#8617; gabung ke langkah 14</text>
+
+    <!-- catatan: Umum tidak masuk alur transaksi -->
+    <g>
+      <rect x="960" y="2470" width="310" height="76" rx="8" fill="#f1f5f9" stroke="#334155" stroke-dasharray="5 4"/>
+      <text class="num" x="978" y="2500">&#9679;</text>
+      <text class="lbl" x="1115" y="2494">Role Umum: hanya lihat katalog.</text>
+      <text class="lbl" x="1115" y="2512">Tidak masuk alur transaksi 1&#8211;16.</text>
+    </g>
+  </svg>
+  </div>
+
+  <div class="notes">
+    <div class="card">
+      <h3>Aturan waktu &amp; denda (PRD &sect;3.2 / &sect;3.7)</h3>
+      <ul>
+        <li><b>Langkah 10:</b> invoice wajib dibayar maks <b>24 jam</b>, telat &#8594; denda (alur ke R2 lalu balik ke langkah 11).</li>
+        <li><b>Langkah 13:</b> tagihan pajak maks <b>3 hari</b>, denda <b>Rp2.000/hari</b> untuk semua jenis tagihan (R3).</li>
+        <li><b>Langkah 11&#8211;D3:</b> verifikasi pembayaran <b>manual oleh Lead Admin</b>, tidak otomatis. Ditolak &#8594; upload ulang.</li>
+        <li><b>D1:</b> pendaftar ditolak &#8594; wajib daftar ulang dengan <b>email baru</b> (kembali ke langkah 4).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Hak akses per langkah (PRD &sect;3.1 / &sect;3.6)</h3>
+      <ul>
+        <li><b>Super Admin</b> &#8594; langkah 1&#8211;2 (buat akun, assign modul, lock kalkulator).</li>
+        <li><b>Lead Admin</b> &#8594; D1 (approval buyer), D3 (verifikasi pembayaran).</li>
+        <li><b>Admin</b> &#8594; langkah 3, 9, 12, 13, 14 (katalog, harga/resi, kirim, tax, fee packing).</li>
+        <li><b>Buyer</b> &#8594; langkah 4&#8211;8, 11, 15. <b>Umum</b> &#8594; lihat katalog saja.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Yang sengaja di luar alur utama</h3>
+      <ul>
+        <li><b>Chat umum &amp; chat admin</b> &#8594; paralel (kotak putus-putus), tidak mengubah status.</li>
+        <li><b>Timer order pertama 30 hari</b> &#8594; aturan status, bukan gate proses.</li>
+        <li><b>Umum</b> &#8594; alur berhenti di katalog, tidak pernah masuk invoice.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>
